@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Get Upvibe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #17162B;
+    --ink: #F5F3FF;
+    --muted: #A79FC7;
+    --tile-1: #F2542D;
+    --tile-2: #FFC145;
+    --tile-3: #4ECDC4;
+    --tile-4: #C77DFF;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 24px;
+  }
+  .card { max-width: 380px; width: 100%; text-align: center; }
+  .tiles { display: flex; gap: 8px; justify-content: center; margin-bottom: 28px; }
+  .tile {
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 19px; color: var(--ink);
+    border-radius: 8px;
+    opacity: 0; transform: translateY(8px) rotateX(-90deg);
+    animation: flip-in 0.45s ease forwards;
+  }
+  .tile:nth-child(1), .tile:nth-child(5) { background: var(--tile-1); }
+  .tile:nth-child(2), .tile:nth-child(6) { background: var(--tile-2); }
+  .tile:nth-child(3) { background: var(--tile-3); }
+  .tile:nth-child(4) { background: var(--tile-4); }
+  .tile:nth-child(1) { animation-delay: .05s; }
+  .tile:nth-child(2) { animation-delay: .13s; }
+  .tile:nth-child(3) { animation-delay: .21s; }
+  .tile:nth-child(4) { animation-delay: .29s; }
+  .tile:nth-child(5) { animation-delay: .37s; }
+  .tile:nth-child(6) { animation-delay: .45s; }
+  @keyframes flip-in { to { opacity: 1; transform: translateY(0) rotateX(0); } }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px; font-weight: 700; margin: 0 0 8px;
+  }
+  p.sub { color: var(--muted); font-size: 14px; margin: 0 0 26px; }
+  .btn {
+    display: block; width: 100%; padding: 14px 20px; margin-bottom: 12px;
+    border-radius: 12px; font-family: 'Manrope', sans-serif;
+    font-weight: 600; font-size: 15px; text-decoration: none;
+    transition: transform .15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .btn-apple { background: var(--ink); color: var(--bg); }
+  .btn-google { background: transparent; color: var(--ink); border: 1.5px solid var(--muted); }
+  @media (prefers-reduced-motion: reduce) {
+    .tile { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="tiles" aria-label="Upvibe">
+      <span class="tile">U</span><span class="tile">P</span><span class="tile">V</span>
+      <span class="tile">I</span><span class="tile">B</span><span class="tile">E</span>
+    </div>
+    <h1 id="status">Taking you to Upvibe&hellip;</h1>
+    <p class="sub">If nothing happens, pick your store below.</p>
+    <a class="btn btn-apple" id="apple-link" href="https://apps.apple.com/us/app/upvibe-daily-word-puzzles/id6782467704">Continue to App Store</a>
+    <a class="btn btn-google" id="google-link" href="https://play.google.com/store/apps/details?id=com.frequencegames.upvibe&pcampaignid=web_share">Continue to Google Play</a>
+  </div>
+
+<script>
+  /*
+   * Device-based redirect only -- no custom campaign tracking.
+   * Each store's own listing analytics handle source/install
+   * attribution, per Raymond's preference. The two URLs below
+   * are the real, live store listings; update the Apple one only
+   * if the App Store ID ever changes (new app record), and the
+   * Google one only if the package name changes.
+   */
+  const appleUrl = "https://apps.apple.com/us/app/upvibe-daily-word-puzzles/id6782467704";
+  const googleUrl = "https://play.google.com/store/apps/details?id=com.frequencegames.upvibe&pcampaignid=web_share";
+
+  const ua = navigator.userAgent || '';
+  const isiOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  const isAndroid = /Android/i.test(ua);
+
+  if (isiOS) {
+    document.getElementById('status').textContent = 'Taking you to the App Store\u2026';
+    window.location.replace(appleUrl);
+  } else if (isAndroid) {
+    document.getElementById('status').textContent = 'Taking you to Google Play\u2026';
+    window.location.replace(googleUrl);
+  } else {
+    document.getElementById('status').textContent = 'Choose your store:';
+  }
+</script>
+</body>
+</html>
